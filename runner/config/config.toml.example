@@ -12,10 +12,10 @@ concurrent = 1
 
   [runners.docker]
     image = "alpine:latest"
-    privileged = false
+    privileged = true
     pull_policy = "if-not-present"
     security_opt = ["no-new-privileges:true"]
-    volumes = ["gitlab-runner-cache:/cache"]
+    volumes = ["/var/run/docker.sock:/var/run/docker.sock", "gitlab-runner-cache:/cache"]
 
     # Per job
     memory = "2g"

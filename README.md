@@ -50,16 +50,11 @@ docker compose down && sudo rm vm/disk.qcow2 && docker compose up -d
 
 ## Docker in jobs
 
-Use one of these under `[runners.docker]` in `config.toml`. Both give jobs root in the VM, including access to the runner token and other jobs' secrets, but not root on the host.
+Jobs run privileged and can use the VM's Docker socket. This gives them root in the VM, including access to the runner token and other jobs' secrets, but not root on the host. Only run jobs from people you trust with those secrets.
+
+A `docker:dind` service can't start while the socket is mounted. To use one, replace `volumes` in `config.toml`:
 
 ```toml
-# Docker socket of the VM
-volumes = ["/var/run/docker.sock:/var/run/docker.sock", "gitlab-runner-cache:/cache"]
-```
-
-```toml
-# Docker-in-Docker (docker:dind service)
-privileged = true
 volumes = ["/certs/client", "gitlab-runner-cache:/cache"]
 ```
 
