@@ -1,0 +1,25 @@
+# Sized for the minimum VM (4 threads, 4 GB). Raise these with the VM.
+concurrent = 1
+
+[[runners]]
+  name = "gitlab-runner-vm"
+  url = "https://gitlab.com"
+  token = "glrt-XXXX"
+  executor = "docker"
+
+  [runners.feature_flags]
+    FF_USE_FASTZIP = true
+
+  [runners.docker]
+    image = "alpine:latest"
+    privileged = false
+    pull_policy = "if-not-present"
+    security_opt = ["no-new-privileges:true"]
+    volumes = ["gitlab-runner-cache:/cache"]
+
+    # Per job
+    memory = "2g"
+    memory_swap = "2g"
+
+    # Per service (postgres, redis, ...)
+    service_memory = "512m"

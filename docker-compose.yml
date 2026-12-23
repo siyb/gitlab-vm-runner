@@ -1,0 +1,25 @@
+services:
+  runner-vm:
+    build: .
+    container_name: gitlab-runner-vm
+    restart: unless-stopped
+    stop_grace_period: 2m
+    environment:
+      # Limits of the virtual machine (these are the minimum)
+      VM_THREADS: 4
+      VM_MEMORY: 4G
+    volumes:
+      - ./vm:/vm                # VM disk and SSH key, created on first start
+      - ./runner:/runner:ro     # copied into the VM on every start
+    devices:
+      - /dev/kvm
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_ADMIN               # firewall inside this container only
+      - SETUID                  # drop from root to the qemu user
+      - SETGID
+      - CHOWN
+      - DAC_OVERRIDE
